@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: personal-diary-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm ci --ignore-scripts && npm test
+    startCommand: npm start
+    healthCheckPath: /.well-known/oauth-protected-resource/mcp
+    envVars:
+      - key: FS_KEY
+        sync: false
+      - key: FS_SECRET
+        sync: false
+      - key: FS_TOKEN
+        sync: false
+      - key: FS_TOKEN_SECRET
+        sync: false
+      - key: OWNER_SUB
+        sync: false
+      - key: AUTH0_DOMAIN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
